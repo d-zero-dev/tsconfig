@@ -12,7 +12,9 @@
     "./tsconfig.json"
   ],
   "scripts": {
-    "lint": "prettier --write *.{md,json}",
+    "lint": "prettier --write *.{md,json} test/*.{json,mjs,mts}",
+    "lint:check": "prettier --check *.{md,json} test/*.{json,mjs,mts}",
+    "test": "node test/run.mjs",
     "release:major": "npm version major",
     "release:minor": "npm version minor",
     "release:patch": "npm version patch",
@@ -27,7 +29,9 @@
     "@tsconfig/strictest": "2.0.8"
   },
   "devDependencies": {
-    "prettier": "latest"
+    "@types/node": "24.19.2",
+    "prettier": "latest",
+    "typescript": "6.0.3"
   },
   "packageManager": "yarn@4.18.0",
   "volta": {
