@@ -15,6 +15,7 @@
     "lint": "prettier --write *.{md,json} test/*.{json,mjs,mts}",
     "lint:check": "prettier --check *.{md,json} test/*.{json,mjs,mts}",
     "test": "node test/run.mjs",
+    "prepare": "husky",
     "release:major": "npm version major",
     "release:minor": "npm version minor",
     "release:patch": "npm version patch",
@@ -29,7 +30,9 @@
     "@tsconfig/strictest": "2.0.8"
   },
   "devDependencies": {
+    "@d-zero/release-automation": "0.1.0",
     "@types/node": "24.19.2",
+    "husky": "9.1.7",
     "prettier": "latest",
     "typescript": "6.0.3"
   },
