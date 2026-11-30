@@ -17,13 +17,20 @@ D-ZERO 株式会社の共有 TypeScript 設定パッケージ (`@d-zero/tsconfig
 ## コマンド
 
 - `yarn lint` — `prettier --write *.{md,json}`（フォーマット）
-- `yarn release:major` / `release:minor` / `release:patch` / `release:alpha` / `release:beta` / `release:rc` — `npm version` のみ実行（tag push で publish.yml が npm publish を行う）
+- `yarn lint:check` — `prettier --check`（CI 用。書き換えない）
+- `yarn test` — インストールされている TypeScript で、共有設定が小さな `.mts` を型検査できること、きびしい設定が効いていることを確かめる。CI は TypeScript 5.9・6.0・7.0 の matrix で同じテストを実行する（`.github/workflows/test.yml` と `full-ci.yml`）
 - `yarn update` — `yarn upgrade-interactive`
 
 ### コマンド制約
 
-- **yarn のみ使用**: npm / pnpm / bun / deno によるコマンド実行は禁止（`yarn release:*` の中で `npm version` を呼ぶのは規定の挙動）
+- **yarn のみ使用**: npm / pnpm / bun / deno によるコマンド実行は禁止
 - **コマンドの連続実行禁止**: `&&`、`;`、改行によるコマンド連結をしない。1回の Bash 呼び出しで1コマンドのみ実行する。連結されたコマンドは settings.json の permissions allow/deny でパターンマッチできず、毎回ユーザーの手動承認が必要になり効率が大幅に低下する
+
+## リリース
+
+- 系列の定義は `.github/release-lines.json`。現行系列は `dev` で開発し、`main` から公開する
+- リリースは自動生成の Release PR（`dev` から `main`）で行う。マージを起点に `publish.yml` が npm に公開し、`main` を `dev` に反映する。バージョンやタグを手で作らない（タグは公開処理の GitHub App だけが作る）
+- 公開の後に CI から `npm dist-tag` は実行しない。dist-tag は公開時に付く
 
 ## 配布物
 
