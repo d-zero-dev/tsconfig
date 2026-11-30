@@ -27,7 +27,7 @@
     "@d-zero/release-automation": "0.1.2",
     "@types/node": "24.19.4",
     "husky": "9.1.7",
-    "prettier": "3.9.6",
+    "prettier": "3.10.1",
     "typescript": "6.0.3"
   },
   "packageManager": "yarn@4.19.0",
