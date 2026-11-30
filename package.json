@@ -1,6 +1,6 @@
 {
   "name": "@d-zero/tsconfig",
-  "version": "2.0.1-alpha.3",
+  "version": "2.0.1",
   "description": "Generic `tsconfig` of D-ZERO Inc.",
   "repository": {
     "type": "git",
@@ -12,26 +12,27 @@
     "./tsconfig.json"
   ],
   "scripts": {
-    "lint": "prettier --write *.{md,json}",
-    "release:major": "npm version major",
-    "release:minor": "npm version minor",
-    "release:patch": "npm version patch",
-    "release:alpha": "npm version prerelease --preid alpha",
-    "release:beta": "npm version prerelease --preid beta",
-    "release:rc": "npm version prerelease --preid rc",
+    "lint": "prettier --write *.{md,json} test/*.{json,mjs,mts}",
+    "lint:check": "prettier --check *.{md,json} test/*.{json,mjs,mts}",
+    "test": "node test/run.mjs",
+    "prepare": "husky",
     "update": "yarn upgrade-interactive"
   },
   "dependencies": {
-    "@tsconfig/node-lts": "24.0.0",
-    "@tsconfig/recommended": "1.0.13",
-    "@tsconfig/strictest": "2.0.8"
+    "@tsconfig/node-lts": "24.0.1",
+    "@tsconfig/recommended": "1.0.14",
+    "@tsconfig/strictest": "2.0.9"
   },
   "devDependencies": {
-    "prettier": "latest"
+    "@d-zero/release-automation": "0.1.1",
+    "@types/node": "24.19.2",
+    "husky": "9.1.7",
+    "prettier": "3.9.6",
+    "typescript": "6.0.3"
   },
-  "packageManager": "yarn@4.12.0",
+  "packageManager": "yarn@4.19.0",
   "volta": {
-    "node": "24.14.0",
-    "yarn": "4.12.0"
+    "node": "24.22.3",
+    "yarn": "4.19.0"
   }
 }

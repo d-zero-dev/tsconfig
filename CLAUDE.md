@@ -2,19 +2,60 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Overview
+## 概要
 
-D-ZERO社の共有TypeScript設定パッケージ (`@d-zero/tsconfig`)。
-`@tsconfig/recommended`, `@tsconfig/strictest`, `@tsconfig/node-lts` をベースに、Node.js・フロントエンド共通のtsconfig設定を提供する。npmパッケージとして公開される。
+D-ZERO 株式会社の共有 TypeScript 設定パッケージ (`@d-zero/tsconfig`)。`@tsconfig/recommended`、`@tsconfig/strictest`、`@tsconfig/node-lts` をベースに、Node.js / フロントエンド共通の `tsconfig.json` を提供する。npm パッケージとして公開される（シングルパッケージ）。
 
-## Commands
+## プロジェクト構成
 
-- **Lint/Format**: `yarn lint` (prettierによるmd/jsonファイルのフォーマット)
-- **依存更新**: `yarn update` (upgrade-interactive)
-- **リリース**: `yarn release:major` / `yarn release:minor` / `yarn release:patch` / `yarn release:alpha` / `yarn release:beta` / `yarn release:rc` (npm version のみ。tag push で GitHub Actions が npm publish)
+作業前に以下のファイルを確認し、プロジェクトの状態を把握すること:
 
-## Tech Stack
+- `package.json` — `dependencies`（@tsconfig/\* のベース構成）、scripts、Volta（Node 24 / Yarn 4）
+- `tsconfig.json` — 公開対象の TypeScript 設定（`files` に列挙）
+- `README.md` — パッケージ概要
 
-- **Package Manager**: Yarn 4 (nodeLinker: node-modules)
-- **Node**: Volta管理 (v24)
-- **配布物**: `tsconfig.json` のみ (`files` フィールドで指定)
+## コマンド
+
+- `yarn lint` — `prettier --write *.{md,json}`（フォーマット）
+- `yarn lint:check` — `prettier --check`（CI 用。書き換えない）
+- `yarn test` — インストールされている TypeScript で、共有設定が小さな `.mts` を型検査できること、きびしい設定が効いていることを確かめる。CI は TypeScript 5.9・6.0・7.0 の matrix で同じテストを実行する（`.github/workflows/test.yml` と `full-ci.yml`）
+- `yarn update` — `yarn upgrade-interactive`
+
+### コマンド制約
+
+- **yarn のみ使用**: npm / pnpm / bun / deno によるコマンド実行は禁止
+- **コマンドの連続実行禁止**: `&&`、`;`、改行によるコマンド連結をしない。1回の Bash 呼び出しで1コマンドのみ実行する。連結されたコマンドは settings.json の permissions allow/deny でパターンマッチできず、毎回ユーザーの手動承認が必要になり効率が大幅に低下する
+
+## リリース
+
+- 系列の定義は `.github/release-lines.json`。現行系列は `dev` で開発し、`main` から公開する
+- リリースは自動生成の Release PR（`dev` から `main`）で行う。マージを起点に `publish.yml` が npm に公開し、`main` を `dev` に反映する。バージョンやタグを手で作らない（タグは公開処理の GitHub App だけが作る）
+- 公開の後に CI から `npm dist-tag` は実行しない。dist-tag は公開時に付く
+
+## 配布物
+
+`package.json` の `files` フィールドで `tsconfig.json` のみを公開している。新規ファイルを公開対象に追加する場合は `files` を更新すること。
+
+## ドキュメント原則
+
+情報は置き場で役割が決まる。**コミットログには Why、コメントには Why not**（Why が必要なときは Why も書く）。
+
+- **計画相対概念の禁止**: 実装計画に由来する相対概念（Phase/Step 番号、「本 PR」「今回」「旧実装」「導入予定」）を README・ドキュメントに書かない。現在の挙動と意図的な不在（Why not）として自己完結に書く。外部参照は issue / PR 番号のみ可
+- **ドキュメントと実装の矛盾**: `tsconfig.json` の実際の設定が正としてドキュメントを直す
+
+## セキュリティ
+
+### 機密情報の取り扱い
+
+- `.env`、`.env.*` 等の機密ファイルを読み取り・編集・コミットしない（機密ファイルの判断は `.gitignore` を参考にすること）
+- コミット前に `git diff --staged` で機密情報（API キー、トークン、パスワード、企業名、顧客情報）が含まれていないか確認する
+- 環境変数やシークレットをコード内にハードコードしない
+
+### サプライチェーン保護
+
+- **yarn dlx は完全禁止**: ローカルパッケージを使わずリモートから直接実行するため、サプライチェーン攻撃に脆弱
+- **npx は原則使わない**: package.json の scripts で定義されたコマンドを `yarn <script>` で実行すること
+- 新しい依存パッケージの追加は慎重に。既存の依存で解決できないか先に確認する
+- `yarn add` する前にパッケージの信頼性（ダウンロード数、メンテナンス状況、既知の脆弱性）を確認する
+- `yarn add` する場合はバージョンを固定する（例: `yarn add foo@1.2.3`）
+- lockfile（yarn.lock）の手動編集は禁止
