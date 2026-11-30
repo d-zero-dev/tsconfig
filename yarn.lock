@@ -26,7 +26,7 @@ __metadata:
     "@tsconfig/strictest": "npm:2.0.9"
     "@types/node": "npm:24.19.2"
     husky: "npm:9.1.7"
-    prettier: "npm:latest"
+    prettier: "npm:3.9.6"
     typescript: "npm:6.0.3"
   languageName: unknown
   linkType: soft
@@ -70,7 +70,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prettier@npm:latest":
+"prettier@npm:3.9.6":
   version: 3.9.6
   resolution: "prettier@npm:3.9.6"
   bin:
