@@ -24,7 +24,7 @@
     "@tsconfig/strictest": "2.0.9"
   },
   "devDependencies": {
-    "@d-zero/release-automation": "0.1.0",
+    "@d-zero/release-automation": "0.1.1",
     "@types/node": "24.19.2",
     "husky": "9.1.7",
     "prettier": "3.9.6",

@@ -5,14 +5,14 @@ __metadata:
   version: 10
   cacheKey: 10c0
 
-"@d-zero/release-automation@npm:0.1.0":
-  version: 0.1.0
-  resolution: "@d-zero/release-automation@npm:0.1.0"
+"@d-zero/release-automation@npm:0.1.1":
+  version: 0.1.1
+  resolution: "@d-zero/release-automation@npm:0.1.1"
   dependencies:
     yaml: "npm:2.9.1"
   bin:
     release-automation: dist/cli.js
-  checksum: 10c0/9f71de836ba424a941b9d746f6ede6278a303f5334b80e285593055db67d612dd9398f3a9a4ffb010d255b2c3d01b79ff00e3067ea6037dd694818f6e7739feb
+  checksum: 10c0/50fb9d95e737c3331772570b949c15d2ecde2e8fd4aa50505dcb3760764ca9ae1af7bd46df50a3575c463524554bc8b066cfc3a88cf5363d6b3b4fe87bff1e6d
   languageName: node
   linkType: hard
 
@@ -20,7 +20,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@d-zero/tsconfig@workspace:."
   dependencies:
-    "@d-zero/release-automation": "npm:0.1.0"
+    "@d-zero/release-automation": "npm:0.1.1"
     "@tsconfig/node-lts": "npm:24.0.1"
     "@tsconfig/recommended": "npm:1.0.14"
     "@tsconfig/strictest": "npm:2.0.9"
