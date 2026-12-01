@@ -25,14 +25,14 @@
   },
   "devDependencies": {
     "@d-zero/release-automation": "0.1.2",
-    "@types/node": "24.19.4",
+    "@types/node": "26.6.11",
     "husky": "9.1.7",
     "prettier": "3.10.1",
     "typescript": "7.0.2"
   },
   "packageManager": "yarn@4.19.0",
   "volta": {
-    "node": "24.22.3",
+    "node": "26.13.1",
     "yarn": "4.19.0"
   }
 }
