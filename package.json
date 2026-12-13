@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "@d-zero/release-automation": "0.1.4",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "husky": "9.1.7",
     "prettier": "3.10.2",
     "typescript": "7.0.2"
