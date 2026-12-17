@@ -37,6 +37,20 @@ D-ZERO 株式会社の共有 TypeScript 設定パッケージ (`@d-zero/tsconfig
 
 `package.json` の `files` フィールドで `tsconfig.json` のみを公開している。新規ファイルを公開対象に追加する場合は `files` を更新すること。
 
+## 依存関係の追加
+
+- バージョンは固定で追加する（`yarn add foo@1.2.3`）。`^` / `~` を付けない
+- **追加したら `.github/renovate.json` の `packageRules` を確認する**。そのパッケージが既存の `groupName` グループに入るべきか、新しいグループを作るべきかを判断する
+  - `config:recommended` は `group:monorepos` を含むため、**同一 monorepo から公開されるパッケージ群（`@vitest/*`、`@tiptap/*`、`playwright` 系など）は設定なしで自動的に束ねられる**。手で書く必要はない
+  - 手当てが必要なのは Renovate が推測できない**ベンダー横断の結合**:
+    - 本体と型定義のペア（`debug` + `@types/debug`）。DefinitelyTyped は別リポジトリで公開されるため自動グループ化されない
+    - peer dependency で結ばれた別ベンダーのパッケージ（`hono` + `zod` + `@hono/zod-validator`）
+    - `resolutions` で固定しているパッケージとその利用側
+    - 自前の `@d-zero/*` パッケージ群
+  - グループ化の基準は「**片方だけバージョンが上がった状態でビルドと型チェックが通るか**」。通らないなら同じ `groupName` にまとめる
+- グループ化を怠ると、Renovate が個別に PR を作り、片方だけマージされた中間状態で CI が赤になる。結果として**両方の PR がマージできなくなる**
+- グルーピングの現状は `git branch -r --list 'origin/renovate/*'` で確認できる。`*-monorepo` サフィックスのブランチは `group:monorepos` による自動グループ
+
 ## ドキュメント原則
 
 情報は置き場で役割が決まる。**コミットログには Why、コメントには Why not**（Why が必要なときは Why も書く）。
