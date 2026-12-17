@@ -42,6 +42,11 @@ D-ZERO 株式会社の共有 TypeScript 設定パッケージ (`@d-zero/tsconfig
 
 - **計画相対概念の禁止**: 実装計画に由来する相対概念（Phase/Step 番号、「本 PR」「今回」「旧実装」「導入予定」）を README・ドキュメントに書かない。現在の挙動と意図的な不在（Why not）として自己完結に書く。外部参照は issue / PR 番号のみ可
 - **ドキュメントと実装の矛盾**: `tsconfig.json` の実際の設定が正としてドキュメントを直す
+- **設定値を変えない**（ドキュメントの変更で `tsconfig.json` の値を変えない）: コンパイラオプションや配布対象は、その変更を目的とした PR でだけ変える
+- **依存パッケージのバージョン番号をドキュメントに書かない**: バージョンの正は `package.json`
+- `@tsconfig/recommended` などのベース設定の挙動を書くときは、根拠の出典 URL をリンクする
+- 各ドキュメントで指定されている言語を使う（`README.md` は利用者向け）
+- コードやドキュメントの意図が不明なら、推測せずユーザーに確かめる
 
 ## セキュリティ
 
@@ -59,3 +64,18 @@ D-ZERO 株式会社の共有 TypeScript 設定パッケージ (`@d-zero/tsconfig
 - `yarn add` する前にパッケージの信頼性（ダウンロード数、メンテナンス状況、既知の脆弱性）を確認する
 - `yarn add` する場合はバージョンを固定する（例: `yarn add foo@1.2.3`）
 - lockfile（yarn.lock）の手動編集は禁止
+
+## スキル
+
+タスクに応じて `.claude/skills/` 配下のスキルを参照すること。
+
+| スキル         | パス                                     | 用途                                                                  |
+| -------------- | ---------------------------------------- | --------------------------------------------------------------------- |
+| git            | `.claude/skills/git/SKILL.md`            | コミット作成ルール（粒度、メッセージ形式、コミット前チェック）        |
+| pr             | `.claude/skills/pr/SKILL.md`             | PR 作成（プリフライト、base 追従、本文の節構成、CI 監視）             |
+| merged         | `.claude/skills/merged/SKILL.md`         | マージ後の手順（マージを待つ、完了コメント、issue への報告）          |
+| grill-me       | `.claude/skills/grill-me/SKILL.md`       | 計画・設計の合意形成（実装前の徹底質問）                              |
+| npm publish    | `.claude/skills/npm-publish/SKILL.md`    | リリース（Release PR の確認とマージ、公開の監視と検証、失敗時の復旧） |
+| major-rotation | `.claude/skills/major-rotation/SKILL.md` | 系列の移行（次メジャーの開始・正式版化、旧系列の終了）                |
+
+コミットは必ず `.claude/skills/git/SKILL.md`、PR 作成は `.claude/skills/pr/SKILL.md`、リリースは `.claude/skills/npm-publish/SKILL.md` の手順に従うこと。
