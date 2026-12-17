@@ -16,7 +16,7 @@ D-ZERO 株式会社の共有 TypeScript 設定パッケージ (`@d-zero/tsconfig
 
 ## コマンド
 
-- `yarn lint` — `prettier --write *.{md,json}`（フォーマット）
+- `yarn lint` — prettier でルートの`*.{md,json}`と`test/*.{json,mjs,mts}`を整形する（書き換えあり）
 - `yarn lint:check` — `prettier --check`（CI 用。書き換えない）
 - `yarn test` — インストールされている TypeScript で、共有設定が小さな `.mts` を型検査できること、きびしい設定が効いていることを確かめる。CI は TypeScript 5.9・6.0・7.0 の matrix で同じテストを実行する（`.github/workflows/test.yml` と `full-ci.yml`）
 - `yarn update` — `yarn upgrade-interactive`
