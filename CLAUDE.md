@@ -85,13 +85,13 @@ D-ZERO 株式会社の共有 TypeScript 設定パッケージ (`@d-zero/tsconfig
 
 タスクに応じて `.claude/skills/` 配下のスキルを参照すること。
 
-| スキル         | パス                                     | 用途                                                                  |
-| -------------- | ---------------------------------------- | --------------------------------------------------------------------- |
-| git            | `.claude/skills/git/SKILL.md`            | コミット作成ルール（粒度、メッセージ形式、コミット前チェック）        |
-| pr             | `.claude/skills/pr/SKILL.md`             | PR 作成（プリフライト、base 追従、本文の節構成、CI 監視）             |
-| merged         | `.claude/skills/merged/SKILL.md`         | マージ後の手順（マージを待つ、完了コメント、issue への報告）          |
-| grill-me       | `.claude/skills/grill-me/SKILL.md`       | 計画・設計の合意形成（実装前の徹底質問）                              |
-| npm publish    | `.claude/skills/npm-publish/SKILL.md`    | リリース（Release PR の確認とマージ、公開の監視と検証、失敗時の復旧） |
-| major-rotation | `.claude/skills/major-rotation/SKILL.md` | 系列の移行（次メジャーの開始・正式版化、旧系列の終了）                |
+| スキル         | パス                                     | 用途                                                                    |
+| -------------- | ---------------------------------------- | ----------------------------------------------------------------------- |
+| git            | `.claude/skills/git/SKILL.md`            | コミット作成ルール（粒度、メッセージ形式、コミット前チェック）          |
+| pr             | `.claude/skills/pr/SKILL.md`             | PR 作成（プリフライト、base 追従、本文の節構成、CI 監視、マージの検知） |
+| merged         | `.claude/skills/merged/SKILL.md`         | マージ後の手順（マージを待つ、完了コメント、issue への報告）            |
+| grill-me       | `.claude/skills/grill-me/SKILL.md`       | 計画・設計の合意形成（実装前の徹底質問）                                |
+| npm publish    | `.claude/skills/npm-publish/SKILL.md`    | リリース（Release PR の確認とマージ、公開の監視と検証、失敗時の復旧）   |
+| major-rotation | `.claude/skills/major-rotation/SKILL.md` | 系列の移行（次メジャーの開始・正式版化、旧系列の終了）                  |
 
 コミットは必ず `.claude/skills/git/SKILL.md`、PR 作成は `.claude/skills/pr/SKILL.md`、リリースは `.claude/skills/npm-publish/SKILL.md` の手順に従うこと。
